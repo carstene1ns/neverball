@@ -140,10 +140,17 @@ static struct
     const int   def;
     int         cur;
 } option_d[] = {
+#ifdef __SWITCH__
+    { &CONFIG_FULLSCREEN,   "fullscreen",   1 },
+    { &CONFIG_DISPLAY,      "display",      0 },
+    { &CONFIG_WIDTH,        "width",        1280 },
+    { &CONFIG_HEIGHT,       "height",       720 },
+#else
     { &CONFIG_FULLSCREEN,   "fullscreen",   0 },
     { &CONFIG_DISPLAY,      "display",      0 },
     { &CONFIG_WIDTH,        "width",        800 },
     { &CONFIG_HEIGHT,       "height",       600 },
+#endif
     { &CONFIG_STEREO,       "stereo",       0 },
     { &CONFIG_CAMERA,       "camera",       0 },
     { &CONFIG_TEXTURES,     "textures",     1 },
@@ -175,6 +182,31 @@ static struct
 
     { &CONFIG_JOYSTICK,                "joystick",                1 },
     { &CONFIG_JOYSTICK_RESPONSE,       "joystick_response",       250 },
+#ifdef __SWITCH__
+    { &CONFIG_JOYSTICK_AXIS_X0,        "joystick_axis_x0",        0 },
+    { &CONFIG_JOYSTICK_AXIS_Y0,        "joystick_axis_y0",        1 },
+    { &CONFIG_JOYSTICK_AXIS_X1,        "joystick_axis_x1",        2 },
+    { &CONFIG_JOYSTICK_AXIS_Y1,        "joystick_axis_y1",        3 },
+    { &CONFIG_JOYSTICK_AXIS_X0_INVERT, "joystick_axis_x0_invert", 0 },
+    { &CONFIG_JOYSTICK_AXIS_Y0_INVERT, "joystick_axis_y0_invert", 0 },
+    { &CONFIG_JOYSTICK_AXIS_X1_INVERT, "joystick_axis_x1_invert", 0 },
+    { &CONFIG_JOYSTICK_AXIS_Y1_INVERT, "joystick_axis_y1_invert", 0 },
+
+    { &CONFIG_JOYSTICK_BUTTON_A,      "joystick_button_a",       0 },
+    { &CONFIG_JOYSTICK_BUTTON_B,      "joystick_button_b",       1 },
+    { &CONFIG_JOYSTICK_BUTTON_X,      "joystick_button_x",       2 },
+    { &CONFIG_JOYSTICK_BUTTON_Y,      "joystick_button_y",       3 },
+    { &CONFIG_JOYSTICK_BUTTON_L1,     "joystick_button_l1",      8 },
+    { &CONFIG_JOYSTICK_BUTTON_R1,     "joystick_button_r1",      9 },
+    { &CONFIG_JOYSTICK_BUTTON_L2,     "joystick_button_l2",      6 },
+    { &CONFIG_JOYSTICK_BUTTON_R2,     "joystick_button_r2",      7 },
+    { &CONFIG_JOYSTICK_BUTTON_SELECT, "joystick_button_select", 11 },
+    { &CONFIG_JOYSTICK_BUTTON_START,  "joystick_button_start",  10 },
+    { &CONFIG_JOYSTICK_DPAD_L,        "joystick_dpad_l",        12 },
+    { &CONFIG_JOYSTICK_DPAD_R,        "joystick_dpad_r",        14 },
+    { &CONFIG_JOYSTICK_DPAD_U,        "joystick_dpad_u",        13 },
+    { &CONFIG_JOYSTICK_DPAD_D,        "joystick_dpad_d",        15 },
+#else
     { &CONFIG_JOYSTICK_AXIS_X0,        "joystick_axis_x0",        0 },
     { &CONFIG_JOYSTICK_AXIS_Y0,        "joystick_axis_y0",        1 },
     { &CONFIG_JOYSTICK_AXIS_X1,        "joystick_axis_x1",        3 },
@@ -198,6 +230,7 @@ static struct
     { &CONFIG_JOYSTICK_DPAD_R,        "joystick_dpad_r",        9 },
     { &CONFIG_JOYSTICK_DPAD_U,        "joystick_dpad_u",       10 },
     { &CONFIG_JOYSTICK_DPAD_D,        "joystick_dpad_d",       11 },
+#endif
 
     { &CONFIG_WIIMOTE_INVERT_PITCH,      "wiimote_invert_pitch"     , 0 },
     { &CONFIG_WIIMOTE_INVERT_ROLL,       "wiimote_invert_roll"      , 0 },

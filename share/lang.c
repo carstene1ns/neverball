@@ -32,7 +32,12 @@
 
 void gt_init(const char *domain, const char *pref)
 {
-#if ENABLE_NLS
+#if ENABLE_NLS && defined __SWITCH__
+    if (pref && *pref)
+        gettext_load(pref);
+    else
+        gettext_load_default();
+#elif ENABLE_NLS
     static char default_lang[MAXSTR];
     static int  default_lang_init;
 

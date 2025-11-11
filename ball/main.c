@@ -897,6 +897,16 @@ static int main_init(int argc, char *argv[])
 
     joy_init();
 
+#ifdef __SWITCH__
+    /* "add" the joystick */
+
+    int joysticks = SDL_NumJoysticks();
+    log_printf("There are %d joysticks connected.\n", joysticks);
+    if (joysticks > 0) {
+        joy_add(0);
+    }
+#endif
+
     /* Initialize localization. */
 
     lang_init();

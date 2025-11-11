@@ -17,7 +17,13 @@
 
 /*---------------------------------------------------------------------------*/
 
-#if ENABLE_NLS
+#if ENABLE_NLS && defined __SWITCH__
+
+#include "gettext.h"
+
+#define _(s) gettext(s)
+
+#elif ENABLE_NLS
 
 #include <libintl.h>
 #define _(s) gettext(s)

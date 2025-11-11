@@ -22,6 +22,8 @@ void fetch_init(void)
 {
 }
 
+unsigned long FETCH_EVENT = (unsigned long) -1;
+
 void fetch_handle_event(void *data)
 {
 }
